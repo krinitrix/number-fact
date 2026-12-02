@@ -1,17 +1,23 @@
 import { useRef, useState } from "react";
 
 export default function GetFact() {
+    let loading=false
     const numberRef=useRef()
     const [Fact,setFact]=useState()
     const fetchFact = async() => {
+        loading=true
         const number=numberRef.current.value
         const res=await fetch(`http://number-trivia.com/${number}`)
         
         const data=await res.text()
+        loading=false
         setFact(data)
+
         
     }
-
+    if (loading){
+        return <div>Loading</div>
+    }
 
     return (
     <div className="row justify-content-center">
